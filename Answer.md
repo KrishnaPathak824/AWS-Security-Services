@@ -1,3 +1,15 @@
+### 1. [Explore AWS security labs](https://www.wellarchitectedlabs.com/security/)
+
+**_Answer:_**
+
+- Explored the AWS security labs.
+
+![alt text](image.png)
+
+- There were various labs available for various security foundations while using AWS services.
+
+![alt text](image-1.png)
+
 ### 2. GuardDuty
 
 - Generate sample-findings using AWS Cli.
@@ -13,21 +25,21 @@
 
 `aws guarduty list-detectors` was used to list the detectors.
 
-![alt text](image.png)
+![alt text](materials/image.png)
 
 `aws guardduty list-findings --detector-id <detector-id>` was used to list all the findings.
 
-![alt text](image-1.png)
+![alt text](materials/image-1.png)
 
 `aws guardduty get-findings --detector-id <detector-id> --finding-ids <finding-id>` was used to get the details of a specific finding.
 
 #### First finding Report:
 
-![alt text](image-2.png)
+![alt text](materials/image-2.png)
 
-![alt text](image-4.png)
+![alt text](materials/image-4.png)
 
-![alt text](image-5.png)
+![alt text](materials/image-5.png)
 
 1. **_Title_**:
    A container escape runc was detected in EC2 instance i-99999999.
@@ -62,9 +74,9 @@
 
 #### Second finding Report:
 
-![alt text](image-6.png)
+![alt text](materials/image-6.png)
 
-![alt text](image-7.png)
+![alt text](materials/image-7.png)
 
 1. **_Title:_**
    An API commonly used in resource discovery was used to access a bucket from an IP address on a custom threat list.
@@ -100,6 +112,53 @@ Encryption: SSEAlgorithm (KMS Key ARN: arn:aws:kms:us-west-2:123456789012:key/ab
 
 ---
 
+### 3. Inspector
+
+- Launch a vulnerable EC2 instance (Amazon Linux with outdated packages) & initiate a scan - **_NOTE_**: This should be done by only one of the fellow and all the fellows should review the findings and perform the assignment
+  - Identify and document remediation of critical CVEs (No need to configure)
+
+**_Answer:_**
+
+- Launched an Amazon Linux 2023 of older version.
+
+- Opened the inbound port 80 81 and 3000 to demonstrate the vulnerability.
+
+- Installed the php version 7.3 in the user data script.
+
+![alt text](materials/question-3/Approach.png)
+
+- The EC2 instance has no critical vulnerabilities when it was scanned using AWS Inspector.
+
+- The scanning was done using agentless scanning.
+
+![alt text](materials/question-3/1withphponly.png)
+
+- Installed Django and the instance had 4 critical vulnerabilities.
+
+![alt text](materials/question-3/2after-adding-django.png)
+
+![alt text](materials/question-3/3final.png)
+
+- The ami images were listed for the amazon linux 2023 and the latest one was used to launch the instance.
+
+![alt text](materials/question-3/image%205.png)
+
+![alt text](materials/question-3/image%206.png)
+
+- For agent based scanning created a role with `AmazonSSMManagedInstanceCore` policy.
+
+![alt text](materials/question-3/image%2016.png)
+
+- Attached the role to the EC2 instance.
+
+![alt text](materials/question-3/image%2018.png)
+
+- Then the scanning changed from agentless to agent based and frequent scanning to 1 hour.
+
+![alt text](materials/question-3/image%2027.png)
+
+---
+
 ### 4. WAF
 
 - Deploy the developed application
@@ -111,37 +170,37 @@ Encryption: SSEAlgorithm (KMS Key ARN: arn:aws:kms:us-west-2:123456789012:key/ab
 
 - Deployed the developed application on an EC2 instance.
 
-![alt text](image-10.png)
+![alt text](materials/image-10.png)
 
 - Tried to simulate XSS attack using the `<img src="xss.png" onerror=alert(1) />` payload.
 
-![alt text](image-8.png)
+![alt text](materials/image-8.png)
 
 - The payload triggered an alert and it wasn't blocked.
 
-![alt text](image-9.png)
+![alt text](materials/image-9.png)
 
 - Attached the `DemoWebACL` with appropriate free rule which was already created by dai.
 
-![alt text](image-15.png)
+![alt text](materials/image-15.png)
 
-![alt text](image-16.png)
+![alt text](materials/image-16.png)
 
 - It included rules for SQLi, XSS, and other attacks.
 
-![alt text](image-17.png)
+![alt text](materials/image-17.png)
 
 - Added the WAF to the application load balancer which I created for the application deployed in ECS.
 
-![alt text](image-18.png)
+![alt text](materials/image-18.png)
 
 - The WAF was successfully attached to the ALB.
 
-![alt text](image-11.png)
+![alt text](materials/image-11.png)
 
 - Simulated the XSS attack again using the same payload but this time it was blocked by the WAF and a 426 response error was returned.
 
-![alt text](image-12.png)
+![alt text](materials/image-12.png)
 
 ---
 
@@ -156,10 +215,10 @@ Encryption: SSEAlgorithm (KMS Key ARN: arn:aws:kms:us-west-2:123456789012:key/ab
 
 **_Answer:_**
 
-![alt text](image-19.png)
+![alt text](materials/image-19.png)
 
-![alt text](image-21.png)
+![alt text](materials/image-21.png)
 
-![alt text](image-22.png)
+![alt text](materials/image-22.png)
 
-![alt text](image-23.png)
+![alt text](materials/image-23.png)
