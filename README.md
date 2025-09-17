@@ -1,22 +1,13 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/2xtdJvHc)
-# Assignment Templates (Assignment title here)
+# AWS Security Services Assignment
 
-This is a template repo which can be used by trainers to use as a template for assignment repos of interns. Assignment description.
+## Project Introduction
 
-## Deadline
+This project is designed to help you understand and apply key AWS security services, including IAM, KMS, CloudTrail, GuardDuty, and more. Through hands-on tasks, you will learn how to secure cloud resources, monitor activity, and implement best practices for cloud security.
 
+## Project Overview
 
+The goal of this project is to explore, implement, and document various AWS security services. You will find:
 
-## How to submit assignment
-
-Submit screenshots in the materials directory
-
-## This consists of two directories:
-
-1. materials - for uploading screenshots and docs of the given assignments
-2. code - when the assignments consists of code, need to upload in this directory.
-
-## NOTES:
-
-- Assignment should be submitted by the deadline set up by the trainers.
-- Trainers will grade your assignment via github classroom.
+- **materials/**: Screenshots, documentation, and supporting materials for assignment tasks.
+- **code/**: Source code and scripts related to the assignment.
+- **Answer.md**: Detailed answers and explanations for each task in the assignment.
